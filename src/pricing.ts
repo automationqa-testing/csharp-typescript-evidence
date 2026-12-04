@@ -50,3 +50,11 @@ export function orderTotal(items: LineItem[], member: boolean): number {
 export function isFree(value: any): boolean {
   return value == 0;
 }
+
+export function loyaltyPoints(total: number, member: boolean): number {
+  if (total <= 0) {
+    return 0;
+  }
+  const base = Math.floor(total / 10);
+  return member ? base * 2 : base;
+}

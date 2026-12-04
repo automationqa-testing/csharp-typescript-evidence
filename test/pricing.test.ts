@@ -41,3 +41,11 @@ describe("isFree", () => {
     assert.equal(isFree(5), false);
   });
 });
+
+import { loyaltyPoints } from "../src/pricing";
+
+describe("loyaltyPoints", () => {
+  it("doubles points for members", () => {
+    assert.equal(loyaltyPoints(100, true), 20);
+  });
+});
