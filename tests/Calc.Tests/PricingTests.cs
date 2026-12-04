@@ -25,4 +25,7 @@ public class PricingTests
         Assert.Equal(11.76m, Pricing.OrderTotal(new[] { new LineItem("F1", 3, 4m, Category.Food) }, false));
 
     // Electronics + TECH coupon branch intentionally untested (EVIDENCE COV-1).
+
+    [Fact]
+    public void LoyaltyPointsDoubleForMembers() => Assert.Equal(20, Pricing.LoyaltyPoints(100m, true));
 }

@@ -57,4 +57,14 @@ public static class Pricing
 
     public static decimal OrderTotal(IEnumerable<LineItem> items, bool member) =>
         items.Sum(i => LineTotal(i, member));
+
+    public static int LoyaltyPoints(decimal total, bool member)
+    {
+        if (total <= 0m)
+        {
+            return 0;
+        }
+        var points = (int)(total / 10m);
+        return member ? points * 2 : points;
+    }
 }
